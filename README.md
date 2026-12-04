@@ -6,6 +6,9 @@ Reverse-engineering playbooks and tooling for bringing lab instruments that have
 published automation API under PyLabRobot control, so a run can drive them headlessly
 (for example from a Raspberry Pi) instead of through the vendor console.
 
+No instrument is needed to try it: the decoders and the coverage check run on a laptop
+(see [Quickstart](#quickstart-the-toolkit)).
+
 > The installed CLI and Python package are `plr-re` / `plr_re` (short, for typing at the
 > bench). The repository is named `plr-reverse-engineer` so its purpose is obvious at a
 > glance; they are the same project.
@@ -20,7 +23,7 @@ stay out of the PyLabRobot tree; only the replay side would ship in the library.
 The method follows PyLabRobot's own reverse-engineering approach (Rick Wierenga and the
 PLR maintainers), credited and adapted per instrument. The core principle, from the PLR
 guide, is that if you can read all the data the OEM software sends, you can replicate it:
-drive small OEM test programs, capture the traffic, vary one parameter and diff, and treat
+drive small OEM test programs, capture the traffic, vary 1 parameter and diff, and treat
 frequently repeated frames as status/keep-alive. See the
 [PLR RE guide](https://discuss.pylabrobot.org/t/is-there-guide-to-reverse-engineer-a-machine-to-be-supported-to-plr/285),
 the [contributor guide](https://docs.pylabrobot.org/stable/contributor_guide/new-machine-type.html),
@@ -69,7 +72,7 @@ Partly, and the honest split matters:
   HTTP API for the AVITI, the byte link for the Hana): not before the bench.** By
   definition: the commands are unknown
   until you capture them from the instrument, so no one can pre-bake a working `start_run`
-  or `set_temperature`. What is baked is the tooling that makes each step one command:
+  or `set_temperature`. What is baked is the tooling that makes each step 1 command:
   capture with action marking, a byte-diff correlator, a Modbus decoder, a HAR decoder,
   and a guarded replayer that runs a map the moment it is complete.
 
@@ -103,7 +106,7 @@ plr-re capture lan --iface eth1 --hosts 169.254.1.10 --out cap.pcap --mark
 plr-re capture serial --port /dev/ttyUSB0 --baud 19200 --out v10.jsonl
 plr-re capture http --out aviti.har                         # AvitiOS UI/service traffic
 
-# Decode: diff two single-parameter frames, decode one Modbus frame, scan a whole
+# Decode: diff 2 single-parameter frames, decode 1 Modbus frame, scan a whole
 # serial capture into a register map, or read the API calls out of an AVITI HAR:
 plr-re decode diff aa0128cc aa0129cc
 plr-re decode modbus 0106001000288811
@@ -131,9 +134,9 @@ specifics.
 1. Map the OEM stack and transport. Find how the vendor software reaches the device
    (USB, serial, TCP, contact closure, or an HTTP/JSON microservice API) and record the
    endpoint. This fills `ProtocolMap.transport` and `endpoint`.
-2. Capture traffic against labeled UI actions. With capture running, perform one
+2. Capture traffic against labeled UI actions. With capture running, perform 1
    discrete vendor action at a time and mark the instant of each, so the capture slices
-   into action-aligned windows. Perform one action, see exactly what bytes it produced.
+   into action-aligned windows. Perform 1 action, see exactly what bytes it produced.
 3. Correlate action to bytes and decode framing. Isolate the frame an action produced
    and decode header, length, payload, and checksum. Vary a single parameter and diff
    the frames to decode each parameter encoding. Per the PLR method, a frequently
