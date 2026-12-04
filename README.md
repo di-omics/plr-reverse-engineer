@@ -1,5 +1,7 @@
 # plr-reverse-engineer
 
+[![tests](https://github.com/di-omics/plr-reverse-engineer/actions/workflows/tests.yml/badge.svg)](https://github.com/di-omics/plr-reverse-engineer/actions/workflows/tests.yml)
+
 Reverse-engineering playbooks and tooling for bringing lab instruments that have no
 published automation API under PyLabRobot control, so a run can drive them headlessly
 (for example from a Raspberry Pi) instead of through the vendor console.
