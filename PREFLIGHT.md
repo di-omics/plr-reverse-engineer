@@ -20,7 +20,7 @@ passive LAN mirror. Nothing wires into the source, gas, fluidics, or high voltag
   either way. Optional: check the LC module model numbers (Infinity II = ERI, older =
   APG) to decide whether you can skip the ~30 adapter.
 
-## 1. Mass spec (Agilent 6530) -- PRIORITY
+## 1. Mass spec (Agilent 6530): priority
 
 Control and capture host
 - [ ] Raspberry Pi 5, 8 GB (~80)
